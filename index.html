@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Utsav Studio</title>
+<meta name="theme-color" content="#24195c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header>
+  <h1>Utsav Studio</h1>
+  <nav aria-label="Tools">
+    <button data-tab="poster" aria-pressed="true">Poster</button>
+    <button data-tab="cutout" aria-pressed="false">BG remove</button>
+    <button data-tab="video" aria-pressed="false">Video tools</button>
+  </nav>
+  <div class="actions">
+    <button id="themeBtn" class="ghost">Dark mode</button>
+    <button id="installBtn" class="gold" hidden>Install app</button>
+  </div>
+</header>
+
+<main>
+<section id="poster" class="tab">
+  <div class="stage">
+    <canvas id="cv" width="1080" height="1350" aria-label="Poster preview"></canvas>
+    <p class="hint">Photo ko ungli ya mouse se kheench kar jagah badlo.</p>
+    <div class="row">
+      <button id="dlBtn" class="primary">Poster download karo</button>
+      <button id="shareBtn">Share karo</button>
+    </div>
+  </div>
+  <div class="controls">
+    <h2>Tyohar chuno</h2>
+    <div id="templates" class="templates"></div>
+
+    <h2>Size</h2>
+    <div class="seg" id="sizes">
+      <button data-h="1350" aria-pressed="true">Post 4:5</button>
+      <button data-h="1080" aria-pressed="false">Square</button>
+      <button data-h="1920" aria-pressed="false">Status / Story</button>
+    </div>
+
+    <h2>Message</h2>
+    <label>Heading<input id="title" maxlength="40"></label>
+    <label>Shubhkamna<textarea id="msg" rows="2" maxlength="140"></textarea></label>
+
+    <h2>Aapka business</h2>
+    <label>Dukaan ya business ka naam<input id="biz" maxlength="40" placeholder="Jaise: Sharma Sweets"></label>
+    <label>Phone ya WhatsApp<input id="phone" maxlength="30" inputmode="tel"></label>
+    <label>Address (optional)<input id="addr" maxlength="60"></label>
+    <label class="file">Logo lagao<input id="logo" type="file" accept="image/*"></label>
+
+    <h2>Apni photo</h2>
+    <label class="file">Photo upload karo (background apne aap hatega)<input id="person" type="file" accept="image/*"></label>
+    <label>Photo ka size<input id="scale" type="range" min="30" max="100" value="62"></label>
+    <button id="removePerson">Photo hatao</button>
+    <p class="status" id="pStatus" role="status"></p>
+  </div>
+</section>
+
+<section id="cutout" class="tab single" hidden>
+  <h2>Photo ka background hatao</h2>
+  <p>Insaan ki saaf photo sabse achha result deti hai. Photo aapke phone se bahar nahi jaati.</p>
+  <label class="file">Photo chuno<input id="cutFile" type="file" accept="image/*"></label>
+  <p class="status" id="cStatus" role="status"></p>
+  <label>Naya background
+    <select id="cutBg"><option value="">Transparent</option><option value="#ffffff">Safed</option><option value="#1d4ed8">Neela</option><option value="#c81e4a">Laal</option></select>
+  </label>
+  <canvas id="cutCv" class="checker" hidden></canvas>
+  <button id="cutDl" class="primary" disabled>PNG download karo</button>
+</section>
+
+<section id="video" class="tab single" hidden>
+  <h2>Video se audio aur text</h2>
+  <p>Chhote video (10 minute tak) sabse achhe chalte hain.</p>
+  <label class="file">Video ya audio chuno<input id="vidFile" type="file" accept="video/*,audio/*"></label>
+  <video id="vidPrev" controls playsinline hidden></video>
+  <div class="row">
+    <button id="mp3Btn" class="primary" disabled>MP3 audio nikalo</button>
+  </div>
+  <div class="grid2">
+    <label>Video me kaunsi bhasha hai?<select id="lang"><option value="hindi">Hindi</option><option value="english">English</option></select></label>
+    <label>Quality<select id="quality"><option value="Xenova/whisper-base">Tez</option><option value="Xenova/whisper-small">Behtar (bada download)</option></select></label>
+  </div>
+  <button id="textBtn" class="primary" disabled>Text banao</button>
+  <p class="status" id="vStatus" role="status"></p>
+  <label>Text (yahin sudhaar sakte ho)<textarea id="out" rows="10"></textarea></label>
+  <div class="row">
+    <button id="copyBtn">Copy</button>
+    <button id="txtBtn">TXT download</button>
+    <button id="srtBtn" disabled>Subtitle (SRT) download</button>
+  </div>
+</section>
+</main>
+<script src="vendor/lame.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
